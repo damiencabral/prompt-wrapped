@@ -440,7 +440,7 @@ if(hours){add('corners2','',`<div class="c" id="guess"><div class="ask" style="d
  ()=>{const r=document.getElementById('range'),g=document.getElementById('gv'),c=document.querySelector('#guess');if(!r)return;
   r.oninput=()=>g.textContent=r.value;
   const go=()=>{const v=+r.value;c.classList.add('revealed');const d=Math.abs(v-hours);
-   document.getElementById('verdict').textContent=d<=hours*.1?`You guessed ${v} h. Reality: ${hours} h. Scary close.`:v<hours?`You guessed ${v} h. Reality: ${hours} h. Denial is a river.`:`You guessed ${v} h. Reality: ${hours} h. Relax.`;
+   document.getElementById('verdict').textContent=d<=hours*.1?`You guessed ${v}. It was ${hours}. Scary close.`:v<hours?`You guessed ${v}. It was ${hours}. Not even close.`:`You guessed ${v}. It was ${hours}. Not that bad, then.`;
    const el=document.getElementById('count'),t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1600);el.textContent=fmt(Math.round(hours*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(tick)})(t0)};
   document.getElementById('lock').onclick=e=>{e.stopPropagation();go()};if(EXPORT){r.value=Math.round(hours*.6);c.classList.add('revealed');document.getElementById('verdict').textContent='How close were you?'}},[{s:5,x:.88,y:.12,r:.2},{s:0,x:.08,y:.9,r:.13}])}
 
@@ -495,6 +495,7 @@ const G=S.git||{};const gp=(G.projects||[]).filter(p=>p.commits>0);const cp=(C.p
 const projs=gp.length?gp.slice(0,3).map(p=>({name:p.name,desc:p.description,a:['COMMITS',fmt(p.commits)],b:['WITH CLAUDE',p.commits?Math.round(p.claude_commits/p.commits*100)+'%':'—'],art:p.art,back:[[fmt(p.claude_commits),'commits co-authored by Claude'],[p.first_commit?dstr(p.first_commit)+(p.first_commit.slice(0,4)!=String(YEAR)?' '+p.first_commit.slice(0,4):''):'—','first commit'],[p.lang||'—','main language']]}))
  :cp.slice(0,3).map(p=>({name:p.name,desc:null,a:['PROMPTS',fmt(p.prompts)],b:['HOURS',Math.round(p.active_hours)],art:null,back:[[big(p.tokens),'tokens'],[Math.round(p.active_hours)+'h','active time']]}));
 const ord=['1ST','2ND','3RD'];
+if(Q.get('pack')==='1')projs.splice(1);
 if(projs.length){const RAR=['Legendary','Epic','Rare'];const n=projs.length;
  const cards=projs.map((p,i)=>{const nm=pn(p.name);const ini=(nm||'?').replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase();
   const lang=(p.back[2]&&p.back[2][0]&&p.back[2][0]!=='—')?p.back[2][0]:null;
@@ -519,7 +520,7 @@ if(projs.length){const RAR=['Legendary','Epic','Rare'];const n=projs.length;
   let top=0,busy=false;
   const rip=e=>{e&&e.stopPropagation();if(pack.classList.contains('shake')||pack.classList.contains('gone'))return;pack.classList.add('shake');hint.textContent='';
    setTimeout(()=>{pack.classList.remove('shake');pack.classList.add('torn')},550);
-   setTimeout(()=>{fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');pack.classList.add('gone');pk.classList.add('open');hint.innerHTML=`<b>Tap or swipe</b> to see the next card`},950);
+   setTimeout(()=>{fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');pack.classList.add('gone');pk.classList.add('open');hint.innerHTML=n===1?(R.projects?cx(R.projects):''):`<b>Tap or swipe</b> to see the next card`;if(n===1)top=n},950);
    setTimeout(()=>tcs.forEach(c=>c.style.transitionDelay='0s'),2000)};
   pack.onclick=rip;pack.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rip(e)}};
   const next=dir=>{if(busy||top>=n)return;if(top===n-1){fanOut();top=n;return}busy=true;const c=tcs[top];c.style.setProperty('--fx',(dir>0?130:-130)+'cqw');c.style.setProperty('--fr',(dir>0?30:-30)+'deg');c.classList.remove('drag');c.classList.add('fly');top++;setTimeout(()=>busy=false,320);if(top===n-1)hint.innerHTML=`<b>Tap</b> to see your whole hand`};
