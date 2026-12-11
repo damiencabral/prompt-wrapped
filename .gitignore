@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+summary.json
+copy.json
+out/
+cards/
+*.mp4

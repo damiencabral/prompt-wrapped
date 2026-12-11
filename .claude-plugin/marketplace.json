@@ -1,0 +1,5 @@
+{
+  "name": "prompt-wrapped",
+  "owner": {"name": "prompt-wrapped"}, "description": "A year-in-review story of how you used Claude, made on your own machine.",
+  "plugins": [{"name": "prompt-wrapped", "source": "./", "description": "Your year with Claude as a Wrapped-style story. Runs locally."}]
+}

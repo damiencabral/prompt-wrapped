@@ -1,0 +1,7 @@
+{
+  "name": "prompt-wrapped",
+  "version": "0.1.0",
+  "description": "Your year with Claude as a Wrapped-style story: hours, clock, top words, projects as trading cards, a Claude personality, and a letter from Claude. Runs locally.",
+  "license": "MIT",
+  "keywords": ["wrapped", "year in review", "stats", "fun"]
+}
