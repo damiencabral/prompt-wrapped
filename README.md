@@ -54,8 +54,13 @@ Run `python3 skills/wrapped/scripts/test_normalize.py` to self-check the project
 
 The cards carry small glossy 3D props drawn live in WebGL with no libraries: a pearl orb with a hand-drawn terracotta spark (our own shape, not Anthropic's logo), a blinking prompt cursor, a coin stack stamped T for tokens, a speech bubble, a chip, an hourglass, a context-window frame, a rubber duck and a small fleet of orbs. Tap one and it squishes. Wrapped is an unofficial fan project, not made by Anthropic, and the intro and summary cards say so.
 
+## Make a reel
+
+Tap **Share this story**, pick your cards, and press **Make video**. The page draws every frame and encodes an MP4 right in the tab, with sound effects. It works in Safari and Chrome, and nothing is uploaded. On a phone, **Share video** opens the share sheet so you can post it to Instagram. You can add your own song, or add one later in Instagram.
+
 ## Credits
 
+- MP4 packing: [mp4-muxer](https://github.com/Vanilagy/mp4-muxer) 5.2.2 by Vanilagy, MIT License, embedded in `skills/wrapped/assets/template.html`.
 - Fallback font: Poppins by Indian Type Foundry, SIL Open Font License 1.1, embedded in `skills/wrapped/assets/template.html`. If you have GT America Expanded installed, the page uses it instead.
 - The spark mark is drawn in code for this project. It is not Anthropic's logo file.
 
