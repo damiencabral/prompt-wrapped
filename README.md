@@ -8,7 +8,6 @@ Your year with Claude, as a tap-through story like a music-streaming Wrapped. It
 - your projects as trading cards
 - a Claude personality and a twin
 - two truths and a lie
-- the water and energy your tokens used
 - a letter from Claude
 
 It saves the best 10 cards as images (9:16 for Stories, 3:4 for carousel posts), every card on request, and a 26 second reel.
